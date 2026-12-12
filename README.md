@@ -25,6 +25,8 @@ To update it:
 3. Check the change, commit and push. Vercel rebuilds the site.
 
 Only public columns are imported; contact names and notes are left out.
+An import replaces the file, so make corrections in the spreadsheet too
+(see `docs/data-review-2026-12.md` for those made so far).
 Keep each `id` unchanged: it is part of the listing's address (`/contact/<id>`).
 
 ### Optional: update without redeploying

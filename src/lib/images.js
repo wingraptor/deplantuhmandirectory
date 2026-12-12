@@ -17,7 +17,6 @@ const byCategory = {
   gardensupplies: soil,
   landscaping: soil,
   nursery: farmer,
-  soilmixesandammend: soil,
   treeremoval: soil,
   expertise: organisation,
   farm: farmer,
@@ -25,6 +24,7 @@ const byCategory = {
   freighting,
   organisation,
   restaurant: produce,
+  soilmixesandamendments: soil,
   soilandammendments: soil,
   soilandamendments: soil,
 };
