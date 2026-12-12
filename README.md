@@ -1,24 +1,35 @@
-# deplantuhmandirectory
+# De Plantuh Man Directory
 
-## Project setup
+Agricultural products, services and contacts in Barbados.
+Vue 3 + Vite, deployed on Vercel.
+
+## Run it
+
+Needs Node 24.
+
 ```
 npm install
-```
-
-### Compiles and hot-reloads for development
-```
-npm run serve
-```
-
-### Compiles and minifies for production
-```
+npm run dev      # http://localhost:5173
+npm test
 npm run build
 ```
 
-### Lints and fixes files
-```
-npm run lint
-```
+## Listings
 
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+The site shows `src/data/listings.json`, imported from the "Agricultural Directory" spreadsheet.
+
+To update it:
+
+1. In the spreadsheet, open the **Contacts** tab and choose File > Download > Comma-separated values.
+2. Run `npm run import -- "path/to/that file.csv"`.
+3. Check the change, commit and push. Vercel rebuilds the site.
+
+Only public columns are imported; contact names and notes are left out.
+Keep each `id` unchanged: it is part of the listing's address (`/contact/<id>`).
+
+### Optional: update without redeploying
+
+Set `VITE_LISTINGS_CSV_URL` (see `.env.example`) to a tab published with
+File > Share > Publish to web. Everything in a published tab is public, so make a
+separate tab holding only the public columns. If it cannot be read, the site
+falls back to `listings.json` and says so.

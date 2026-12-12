@@ -1,0 +1,90 @@
+:root {
+  --green: #00b906;
+  --slate: #506c64;
+  --slate-dark: #2d3d38;
+  --mist: #cdd3d5;
+  --paper: #f6f8f6;
+  --ink: #1d2623;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.05rem/1.55 "IBM Plex Sans", system-ui, sans-serif;
+}
+
+#app { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+h1, h2, h3 { font-family: "Roboto Slab", serif; line-height: 1.25; }
+a { color: var(--slate); }
+a:hover { color: var(--slate-dark); }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+
+.wrap { width: min(1100px, 100% - 2rem); margin-inline: auto; }
+.narrow { width: min(720px, 100% - 2rem); }
+.page { padding-block: 2rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 1rem; top: 1rem; z-index: 2; background: #fff; padding: 0.5rem 1rem; }
+
+.site-header { background: #fff; border-bottom: 1px solid var(--mist); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.6rem; }
+.brand { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; font-weight: 600; font-size: 1.2rem; color: var(--ink); }
+/* The logo file has wide margins, so crop to the leaves */
+.logo { width: 56px; height: 36px; overflow: hidden; display: grid; place-items: center; }
+.logo img { transform: scale(1.85) translateY(3%); }
+.site-header nav { display: flex; align-items: center; gap: 1rem; font-weight: 600; }
+.button { background: var(--slate); color: #fff; padding: 0.45rem 0.9rem; border-radius: 6px; text-decoration: none; white-space: nowrap; }
+.button:hover { background: var(--slate-dark); color: #fff; }
+
+.hero { background-position: center; background-size: cover; color: #fff; text-align: center; padding-block: clamp(2.5rem, 8vw, 5rem); }
+.hero h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.8rem); }
+.hero p { margin: 0.75rem 0 1.5rem; }
+.hero input { width: min(560px, 100%); padding: 0.85rem 1.1rem; font: inherit; border: 0; border-radius: 999px; }
+
+#results { padding-block: 1.5rem 3rem; scroll-margin-top: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chips a { border: 1px solid var(--mist); background: #fff; border-radius: 999px; padding: 0.3rem 0.85rem; text-decoration: none; }
+.chips a span { opacity: 0.65; font-size: 0.85em; margin-left: 0.2rem; }
+.chips a.active { background: var(--slate); border-color: var(--slate); color: #fff; }
+.count, .notice { color: var(--slate-dark); }
+
+.grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); }
+.card { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--mist); border-radius: 10px; overflow: hidden; }
+.card:hover { box-shadow: 0 6px 18px rgb(0 0 0 / 12%); }
+.listing-image { width: 100%; object-fit: cover; }
+.listing-image.logo { object-fit: contain; background: #fff; }
+.card .listing-image { height: 180px; }
+.card .logo { border-bottom: 1px solid var(--mist); }
+.card-body { padding: 0.9rem 1rem; flex: 1; }
+.card h3 { margin: 0.25rem 0 0.4rem; font-size: 1.15rem; }
+.card-link { color: var(--ink); text-decoration: none; }
+.card-link::after { content: ""; position: absolute; inset: 0; }
+.tag { margin: 0; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--slate); }
+.summary { margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.actions { position: relative; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0.6rem 1rem; list-style: none; border-top: 1px solid var(--mist); }
+.actions a { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 6px; background: var(--paper); font-size: 0.9rem; font-weight: 600; text-decoration: none; }
+
+.pages { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem; margin-top: 2rem; }
+.pages button { min-width: 2.5rem; height: 2.5rem; border: 1px solid var(--mist); background: #fff; border-radius: 6px; font: inherit; cursor: pointer; }
+.pages button[aria-current] { background: var(--slate); border-color: var(--slate); color: #fff; }
+
+.banner { height: 260px; object-fit: cover; border-radius: 10px; margin-bottom: 1rem; }
+dt { font-weight: 600; margin-top: 0.75rem; }
+dd { margin: 0; overflow-wrap: anywhere; }
+.multiline { white-space: pre-line; }
+.socials { display: flex; gap: 1rem; text-transform: capitalize; }
+
+.site-footer { background: var(--slate); color: #fff; text-align: center; padding-block: 1.5rem; }
+.site-footer a { color: #fff; }
+.site-footer ul { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; list-style: none; padding: 0; }
+
+/* On phones, keep the categories to one swipeable row so listings show sooner */
+@media (max-width: 600px) {
+  #results .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.4rem; }
+  #results .chips a { flex: none; }
+}
